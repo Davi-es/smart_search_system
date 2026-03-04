@@ -1,0 +1,326 @@
+/* smart_id_system/static/css/style.css */
+
+/* Base Styles & Typography */
+body {
+    font-family: 'Inter', sans-serif; /* Consistent font */
+    background-color: #f0f2f5; /* Light gray background for a modern feel */
+    color: #334155; /* Slate-700 for main text */
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #1e293b; /* Darker blue-gray for headings */
+    font-weight: 700; /* Bold headings */
+    margin-bottom: 0.75em;
+    line-height: 1.2;
+}
+
+/* Navigation Bar */
+nav {
+    background: linear-gradient(to right, #1d4ed8, #2563eb); /* Blue gradient */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Stronger shadow */
+    padding: 1rem 2rem;
+    position: sticky; /* Make nav sticky */
+    top: 0;
+    z-index: 1000; /* Ensure it stays on top */
+}
+
+nav a {
+    color: #e0f2fe; /* Light blue for nav links */
+    transition: color 0.3s ease, transform 0.2s ease;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: #ffffff; /* White on hover */
+    background-color: rgba(255, 255, 255, 0.1); /* Subtle background on hover */
+    transform: translateY(-2px); /* Slight lift effect */
+}
+
+/* Main Content Area */
+main {
+    min-height: calc(100vh - 120px); /* Adjust height based on nav and footer */
+    padding: 2rem 1rem;
+    box-sizing: border-box; /* Include padding in element's total width and height */
+}
+
+/* Cards / Containers */
+.card {
+    background-color: #ffffff;
+    border-radius: 12px; /* More rounded corners */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); /* Deeper, softer shadow */
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Slight lift on hover for interactive cards */
+}
+
+/* Buttons */
+.btn-primary, .btn-secondary, .btn-danger {
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem; /* More rounded buttons */
+    transition: all 0.3s ease;
+    text-align: center;
+    display: inline-flex; /* Allow icon alignment if added later */
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none; /* Remove default border */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Consistent button shadow */
+}
+
+.btn-primary {
+    background: linear-gradient(to right, #2563eb, #3b82f6); /* Blue gradient */
+    color: #ffffff;
+}
+.btn-primary:hover {
+    background: linear-gradient(to right, #1d4ed8, #2563eb); /* Darker gradient on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary {
+    background: linear-gradient(to right, #64748b, #94a3b8); /* Gray gradient */
+    color: #ffffff;
+}
+.btn-secondary:hover {
+    background: linear-gradient(to right, #475569, #64748b);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-danger {
+    background: linear-gradient(to right, #dc2626, #ef4444); /* Red gradient */
+    color: #ffffff;
+}
+.btn-danger:hover {
+    background: linear-gradient(to right, #b91c1c, #dc2626);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Form Elements */
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+textarea,
+select {
+    border: 1px solid #cbd5e1; /* Slate-300 border */
+    border-radius: 8px; /* Slightly more rounded */
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background-color: #f8fafc; /* Light background for fields */
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+textarea:focus,
+select:focus {
+    border-color: #3b82f6; /* Blue-500 on focus */
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3); /* Blue shadow on focus */
+    outline: none;
+    background-color: #ffffff; /* White background on focus */
+}
+
+label {
+    font-weight: 600; /* Stronger labels */
+    color: #475569; /* Slate-700 for labels */
+    margin-bottom: 0.5rem;
+    display: block; /* Ensure labels are on their own line */
+}
+
+/* Flash Messages */
+.flash-message {
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: 600; /* Bolder text */
+    display: flex;
+    align-items: center;
+    animation: fadeIn 0.5s ease-out; /* Fade-in animation */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.flash-success {
+    background-color: #dcfce7; /* Green-100 */
+    color: #16a34a; /* Green-700 */
+    border: 1px solid #22c55e; /* Green-500 */
+}
+.flash-danger {
+    background-color: #fee2e2; /* Red-100 */
+    color: #dc2626; /* Red-700 */
+    border: 1px solid #ef4444; /* Red-500 */
+}
+.flash-info {
+    background-color: #e0f2fe; /* Blue-100 */
+    color: #2563eb; /* Blue-700 */
+    border: 1px solid #3b82f6; /* Blue-500 */
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: separate; /* Allow border-radius on table */
+    border-spacing: 0;
+    overflow: hidden; /* For rounded corners to apply */
+}
+
+thead th {
+    background-color: #e2e8f0; /* Slate-200 */
+    color: #475569; /* Slate-700 */
+    font-weight: 700;
+    padding: 1rem 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.875rem; /* text-sm */
+    border-bottom: 2px solid #cbd5e1; /* Stronger separator */
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f8fafc; /* Zebra striping */
+}
+
+tbody tr:hover {
+    background-color: #eef2f8; /* Light blue on hover */
+    transition: background-color 0.2s ease;
+}
+
+tbody td {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #e2e8f0; /* Light separator */
+    font-size: 0.9375rem; /* slightly larger than text-sm */
+    color: #475569;
+}
+
+/* First and Last Column Styling for Tables (for rounded corners) */
+thead tr th:first-child,
+tbody tr td:first-child {
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+
+thead tr th:last-child,
+tbody tr td:last-child {
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+/* Image Previews */
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Dashboard Specific Styles */
+.dashboard-grid .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 180px; /* Ensure cards have a minimum height */
+}
+
+.dashboard-grid .card h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+    color: inherit; /* Inherit color from parent (.card) */
+}
+
+.dashboard-grid .card p {
+    font-size: 3.5rem; /* Larger numbers */
+    font-weight: 800; /* Extra bold */
+    color: inherit; /* Inherit color from parent */
+}
+
+/* Responsive Adjustments (basic examples, Tailwind handles more) */
+@media (max-width: 768px) {
+    nav {
+        padding: 1rem;
+    }
+    nav .container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    nav .flex-wrap {
+        width: 100%;
+        justify-content: space-around;
+        margin-top: 1rem;
+    }
+    nav a, nav span {
+        flex-basis: 48%; /* Two items per row */
+        text-align: center;
+        margin-bottom: 0.5rem;
+    }
+    .btn-primary, .btn-secondary, .btn-danger {
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+    main {
+        padding: 1rem;
+    }
+    .card {
+        padding: 1.5rem;
+    }
+    table thead {
+        display: none; /* Hide table headers on small screens */
+    }
+    table tbody tr {
+        display: block;
+        margin-bottom: 1rem;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+    table tbody td {
+        display: block;
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+    }
+    table tbody td::before {
+        content: attr(data-label); /* Use data-label for pseudo-elements */
+        position: absolute;
+        left: 0;
+        width: 50%;
+        padding-left: 1rem;
+        font-weight: 600;
+        text-align: left;
+        color: #64748b; /* Slate-600 */
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Apply slide-in to cards on page load (can use JS for precise control) */
+.card {
+    animation: slideInUp 0.6s ease-out forwards;
+}
+
+/* Override Tailwind's default button styling if necessary (less common with this approach) */
+.group.relative.w-full.flex.justify-center {
+    border-radius: 0.75rem !important; /* Force more rounded */
+}

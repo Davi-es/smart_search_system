@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Clearance Report #{{ record.id }}{% endblock %}
+
+{% block content %}
+<div class="card p-6">
+    <div class="flex justify-between items-start mb-6">
+        <div>
+            <h1 class="text-3xl font-bold text-gray-900">Clearance Report</h1>
+            <p class="text-gray-600">Record #{{ record.id }}</p>
+            <p class="text-gray-500 text-sm">Generated at: {{ generated_at.strftime('%Y-%m-%d %H:%M UTC') }}</p>
+        </div>
+        <button onclick="window.print()" class="btn-primary">Print Report</button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-4 border border-gray-200 rounded-lg">
+            <h2 class="text-xl font-semibold text-gray-800 mb-3">Person Information</h2>
+            <p><strong>National ID:</strong> {{ record.national_id_number or 'N/A' }}</p>
+            <p><strong>Gender:</strong> {{ record.gender or 'N/A' }}</p>
+            <p><strong>Approx. Age:</strong> {{ record.age_approx or 'N/A' }}</p>
+            <p><strong>Height:</strong> {{ record.height_cm or 'N/A' }} cm</p>
+            <p><strong>Weight:</strong> {{ record.weight_kg or 'N/A' }} kg</p>
+            <p><strong>Build:</strong> {{ record.build or 'N/A' }}</p>
+            <p><strong>Hair Color:</strong> {{ record.hair_color or 'N/A' }}</p>
+            <p><strong>Eye Color:</strong> {{ record.eye_color or 'N/A' }}</p>
+            <p><strong>Skin Color:</strong> {{ record.skin_color or 'N/A' }}</p>
+            <p><strong>Distinguishing Marks:</strong> {{ record.distinguishing_marks or 'N/A' }}</p>
+        </div>
+
+        <div class="p-4 border border-gray-200 rounded-lg">
+            <h2 class="text-xl font-semibold text-gray-800 mb-3">Case Information</h2>
+            <p><strong>Status:</strong> {{ record.status }}</p>
+            <p><strong>Date Registered:</strong> {{ record.date_registered.strftime('%Y-%m-%d %H:%M') }}</p>
+            <p><strong>Registered By:</strong> {{ record.registered_by }}</p>
+            <p><strong>Discovery Location:</strong> {{ record.discovery_location or 'N/A' }}</p>
+            <p><strong>Discovery Date:</strong> {{ record.discovery_date.strftime('%Y-%m-%d') if record.discovery_date else 'N/A' }}</p>
+            <p><strong>Cause of Death:</strong> {{ record.cause_of_death or 'N/A' }}</p>
+            <p><strong>Forensic Notes:</strong> {{ record.forensic_notes or 'N/A' }}</p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+        <div class="p-4 border border-gray-200 rounded-lg">
+            <h2 class="text-xl font-semibold text-gray-800 mb-3">Payment Clearance</h2>
+            <p><strong>Payment Status:</strong> {{ record.payment_status }}</p>
+            <p><strong>Payment Method:</strong> {{ record.payment_method or 'N/A' }}</p>
+            <p><strong>Payment Amount:</strong> {{ ('%.2f'|format(record.payment_amount)) if record.payment_amount else 'N/A' }}</p>
+            <p><strong>Transaction Reference:</strong> {{ record.payment_reference or 'N/A' }}</p>
+            <p><strong>Submitted At:</strong> {{ record.payment_submitted_at.strftime('%Y-%m-%d %H:%M') if record.payment_submitted_at else 'N/A' }}</p>
+            <p><strong>Verified By:</strong> {{ record.payment_verified_by or 'N/A' }}</p>
+            <p><strong>Verified At:</strong> {{ record.payment_verified_at.strftime('%Y-%m-%d %H:%M') if record.payment_verified_at else 'N/A' }}</p>
+            <p><strong>Waiver Reason:</strong> {{ record.payment_waiver_reason or 'N/A' }}</p>
+        </div>
+
+        <div class="p-4 border border-gray-200 rounded-lg">
+            <h2 class="text-xl font-semibold text-gray-800 mb-3">Release Clearance</h2>
+            <p><strong>Released By:</strong> {{ record.released_by or 'N/A' }}</p>
+            <p><strong>Released At:</strong> {{ record.released_at.strftime('%Y-%m-%d %H:%M') if record.released_at else 'N/A' }}</p>
+            <p><strong>Final Clearance:</strong> Approved</p>
+        </div>
+    </div>
+
+    <div class="mt-8 text-center">
+        <a href="{{ url_for('view_single_record', record_id=record.id) }}" class="btn-secondary">Back to Record</a>
+        <a href="{{ url_for('reports', category='cleared') }}" class="btn-primary ml-4">Back to Reports</a>
+    </div>
+</div>
+{% endblock %}

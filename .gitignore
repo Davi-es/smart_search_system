@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+smart_id_system.db
+instance/
+static/uploads/
+.pytest_cache/

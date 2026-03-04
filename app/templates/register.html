@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+</head>
+<body>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div style="color: {% if category == 'success' %}green{% else %}red{% endif %};">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+    <h1>User Registration Page</h1>
+    <h2>Register New User</h2>
+    <form method="POST">
+        <label>Name:</label><br>
+        <input type="text" name="name" required><br><br>
+
+        <label>Email:</label><br>
+        <input type="email" name="email" required><br><br>
+
+        <label>Password:</label><br>
+        <input type="password" name="password" required><br><br>
+
+        <label>Role:</label><br>
+        <select name="role" required>
+            <option value="admin">Admin</option>
+            <option value="staff">Staff</option>
+            <option value="police">Police</option>
+            <option value="doctor">Doctor</option>
+            <option value="morgue_attendant">Morgue Attendant</option>
+            <option value="forensic_officer">Forensic Officer</option>
+            <option value="family">Family Member</option>
+        </select><br><br>
+
+        <button type="submit">Register</button>
+    </form>
+</body>
+</html>
+</body>
+</html>

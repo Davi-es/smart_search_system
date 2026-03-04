@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Resident Dashboard{% endblock %}
+
+{% block content %}
+<div class="flex flex-col items-center justify-center h-full text-center">
+    <div class="card p-8 max-w-2xl w-full">
+        <h1 class="text-4xl font-extrabold text-gray-900 mb-6">Welcome, {{ current_user.username }}!</h1>
+        <p class="text-lg text-gray-700 mb-8">This portal allows you to search for missing persons against our database of unidentified bodies.</p>
+        <a href="{{ url_for('missing_person_search') }}" class="btn-primary px-8 py-4 text-xl">Start Your Search Here</a>
+    </div>
+</div>
+{% endblock %}

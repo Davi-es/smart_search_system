@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block title %}Record #{{ record.id }}{% endblock %}
+
+{% block content %}
+<div class="card p-6">
+    <h1 class="text-3xl font-bold text-gray-900 mb-6 text-center">Body Record #{{ record.id }}</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Section 1: General & Physical Description -->
+        <div>
+            <h2 class="text-2xl font-semibold mb-4 text-gray-800">General Information</h2>
+            <div class="space-y-2 mb-6">
+                <p><strong>Status:</strong> <span class="px-2 inline-flex text-sm leading-5 font-semibold rounded-full
+                    {% if record.status == 'Identified' %}bg-green-100 text-green-800
+                    {% elif record.status == 'Pending Match' %}bg-orange-100 text-orange-800
+                    {% else %}bg-yellow-100 text-yellow-800{% endif %}">
+                    {{ record.status }}
+                </span></p>
+                <p><strong>Date Registered:</strong> {{ record.date_registered.strftime('%Y-%m-%d %H:%M') }}</p>
+                <p><strong>Registered By:</strong> {{ record.registered_by }}</p>
+            </div>
+
+            <h2 class="text-2xl font-semibold mb-4 text-gray-800">Physical Description</h2>
+            <div class="space-y-2">
+                <p><strong>Gender:</strong> {{ record.gender }}</p>
+                <p><strong>Approx. Age:</strong> {{ record.age_approx or 'N/A' }}</p>
+                <p><strong>National ID:</strong> {{ record.national_id_number or 'N/A' }}</p>
+                <p><strong>Height:</strong> {{ record.height_cm or 'N/A' }} cm</p>
+                <p><strong>Weight:</strong> {{ record.weight_kg or 'N/A' }} kg</p>
+                <p><strong>Build:</strong> {{ record.build or 'N/A' }}</p>
+                <p><strong>Hair Color:</strong> {{ record.hair_color or 'N/A' }}</p>
+                <p><strong>Eye Color:</strong> {{ record.eye_color or 'N/A' }}</p>
+                <p><strong>Skin Color:</strong> {{ record.skin_color or 'N/A' }}</p>
+                <p><strong>Distinguishing Marks:</strong> {{ record.distinguishing_marks or 'None' }}</p>
+            </div>
+
+            {% if current_user_has_role('Admin') or current_user_has_role('Mortician') or current_user_has_role('Forensic_Officer') or current_user_has_role('Doctors') or current_user_has_role('Police') %}
+            <div class="mt-6 p-4 border border-gray-200 rounded-lg">
+                <h3 class="text-lg font-semibold text-gray-900 mb-3">Set/Update National ID</h3>
+                <form method="POST" action="{{ url_for('update_national_id', record_id=record.id) }}" class="space-y-3">
+                    {{ national_id_form.hidden_tag() }}
+                    <div>
+                        {{ national_id_form.national_id_number.label(class="block text-sm font-medium text-gray-700") }}
+                        {{ national_id_form.national_id_number(class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm", value=record.national_id_number or '') }}
+                    </div>
+                    <div>
+                        {{ national_id_form.submit(class="btn-primary w-full") }}
+                    </div>
+                </form>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Section 2: Images, Biometrics, Discovery, Forensic -->
+        <div>
+            <h2 class="text-2xl font-semibold mb-4 text-gray-800">Images & Biometrics</h2>
+            <div class="space-y-4 mb-6">
+                <div>
+                    <p class="font-medium text-gray-700">Body Image:</p>
+                    {% if record.body_image_path %}
+                        <img src="{{ url_for('uploaded_file', filename=record.body_image_path) }}" alt="Body Image" class="max-w-full h-auto rounded-lg shadow-md mt-2">
+                    {% else %}
+                        <p class="text-gray-500">No body image uploaded.</p>
+                    {% endif %}
+                </div>
+                <div>
+                    <p class="font-medium text-gray-700">Fingerprint Image:</p>
+                    {% if record.fingerprint_path %}
+                        <img src="{{ url_for('uploaded_file', filename=record.fingerprint_path) }}" alt="Fingerprint Image" class="max-w-full h-auto rounded-lg shadow-md mt-2">
+                    {% else %}
+                        <p class="text-gray-500">No fingerprint image uploaded.</p>
+                    {% endif %}
+                </div>
+                <div>
+                    <p class="font-medium text-gray-700">Dental Description:</p>
+                    <p class="p-2 bg-gray-100 rounded-md">{{ record.dental_description or 'N/A' }}</p>
+                </div>
+            </div>
+
+            <h2 class="text-2xl font-semibold mb-4 text-gray-800">Discovery & Forensic Details</h2>
+            <div class="space-y-2">
+                <p><strong>Discovery Location:</strong> {{ record.discovery_location }}</p>
+                <p><strong>Discovery Date:</strong> {{ record.discovery_date.strftime('%Y-%m-%d') }}</p>
+                <p><strong>Cause of Death:</strong> {{ record.cause_of_death or 'N/A' }}</p>
+                <p><strong>Forensic Notes:</strong> {{ record.forensic_notes or 'N/A' }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-8 text-center">
+        <a href="{{ url_for('view_records') }}" class="btn-secondary">Back to Records</a>
+        {% if current_user_has_role('Mortician') or current_user_has_role('Forensic_Officer') or current_user_has_role('Admin') %}
+        <a href="{{ url_for('update_status', record_id=record.id) }}" class="btn-primary ml-4">Update Status</a>
+        {% endif %}
+        {% if (current_user_has_role('Admin') or current_user_has_role('Forensic_Officer') or current_user_has_role('Mortician') or current_user_has_role('Doctors') or current_user_has_role('Police')) and record.status == 'Released' and record.payment_status in ['Verified', 'Waived'] %}
+        <a href="{{ url_for('clearance_report', record_id=record.id) }}" class="btn-primary ml-4">Generate Clearance Report</a>
+        {% endif %}
+    </div>
+
+    <div class="mt-10 border-t border-gray-200 pt-8">
+        <h2 class="text-2xl font-semibold mb-4 text-gray-800">Payment & Release Verification</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="space-y-2">
+                <p><strong>Payment Status:</strong> {{ record.payment_status }}</p>
+                <p><strong>Payment Method:</strong> {{ record.payment_method or 'N/A' }}</p>
+                <p><strong>Amount:</strong> {{ ('%.2f'|format(record.payment_amount)) if record.payment_amount else 'N/A' }}</p>
+                <p><strong>Reference:</strong> {{ record.payment_reference or 'N/A' }}</p>
+                <p><strong>Submitted At:</strong> {{ record.payment_submitted_at.strftime('%Y-%m-%d %H:%M') if record.payment_submitted_at else 'N/A' }}</p>
+                <p><strong>Verified By:</strong> {{ record.payment_verified_by or 'N/A' }}</p>
+                <p><strong>Verified At:</strong> {{ record.payment_verified_at.strftime('%Y-%m-%d %H:%M') if record.payment_verified_at else 'N/A' }}</p>
+                <p><strong>Waiver Reason:</strong> {{ record.payment_waiver_reason or 'N/A' }}</p>
+                <p><strong>Released By:</strong> {{ record.released_by or 'N/A' }}</p>
+                <p><strong>Released At:</strong> {{ record.released_at.strftime('%Y-%m-%d %H:%M') if record.released_at else 'N/A' }}</p>
+            </div>
+
+            <div class="space-y-6">
+                {% if record.status == 'Identified' and record.payment_status in ['Unpaid', 'Pending Verification'] and not current_user_has_role('Mortician') and not current_user_has_role('Forensic_Officer') and not current_user_has_role('Admin') %}
+                <form method="POST" action="{{ url_for('submit_payment', record_id=record.id) }}" class="space-y-4 p-4 border border-gray-200 rounded-lg">
+                    {{ payment_form.hidden_tag() }}
+                    <h3 class="text-lg font-semibold text-gray-900">Submit Payment Online</h3>
+                    <div>
+                        {{ payment_form.payment_amount.label(class="block text-sm font-medium text-gray-700") }}
+                        {{ payment_form.payment_amount(class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm") }}
+                    </div>
+                    <div>
+                        {{ payment_form.payment_reference.label(class="block text-sm font-medium text-gray-700") }}
+                        {{ payment_form.payment_reference(class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm") }}
+                    </div>
+                    <div>
+                        {{ payment_form.submit(class="btn-primary w-full") }}
+                    </div>
+                </form>
+
+                <form method="POST" action="{{ url_for('initiate_stk_push', record_id=record.id) }}" class="space-y-4 p-4 border border-gray-200 rounded-lg">
+                    {{ stk_form.hidden_tag() }}
+                    <h3 class="text-lg font-semibold text-gray-900">Pay via STK Push (Basic)</h3>
+                    <div>
+                        {{ stk_form.phone_number.label(class="block text-sm font-medium text-gray-700") }}
+                        {{ stk_form.phone_number(class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm", placeholder="e.g. 0712345678") }}
+                    </div>
+                    <div>
+                        {{ stk_form.payment_amount.label(class="block text-sm font-medium text-gray-700") }}
+                        {{ stk_form.payment_amount(class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm") }}
+                    </div>
+                    <div>
+                        {{ stk_form.submit(class="btn-secondary w-full") }}
+                    </div>
+                </form>
+                {% endif %}
+
+                {% if current_user_has_role('Mortician') or current_user_has_role('Forensic_Officer') or current_user_has_role('Admin') %}
+                    {% if record.payment_status == 'Pending Verification' %}
+                    <form method="POST" action="{{ url_for('verify_payment', record_id=record.id) }}" class="space-y-4 p-4 border border-gray-200 rounded-lg">
+                        {{ verify_payment_form.hidden_tag() }}
+                        <h3 class="text-lg font-semibold text-gray-900">Verify Submitted Payment</h3>
+                        <p class="text-sm text-gray-600">Confirm this payment before allowing release.</p>
+                        {{ verify_payment_form.submit(class="btn-primary w-full") }}
+                    </form>
+                    {% endif %}
+
+                    {% if record.payment_status in ['Unpaid', 'Pending Verification'] and record.status != 'Released' %}
+                    <form method="POST" action="{{ url_for('waive_payment', record_id=record.id) }}" class="space-y-4 p-4 border border-gray-200 rounded-lg">
+                        {{ waive_payment_form.hidden_tag() }}
+                        <h3 class="text-lg font-semibold text-gray-900">Waive Payment</h3>
+                        <div>
+                            {{ waive_payment_form.payment_waiver_reason.label(class="block text-sm font-medium text-gray-700") }}
+                            {{ waive_payment_form.payment_waiver_reason(class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm", rows="3") }}
+                        </div>
+                        {{ waive_payment_form.submit(class="btn-secondary w-full") }}
+                    </form>
+                    {% endif %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

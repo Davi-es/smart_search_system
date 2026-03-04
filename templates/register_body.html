@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Register Body{% endblock %}
+
+{% block content %}
+<div class="card p-6">
+    <h1 class="text-3xl font-bold text-gray-900 mb-6 text-center">Register New Unidentified Body</h1>
+    <form method="POST" enctype="multipart/form-data" class="space-y-6">
+        {{ form.hidden_tag() }}
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Physical Description -->
+            <div class="col-span-1">
+                <h2 class="text-xl font-semibold mb-3 text-gray-800">Physical Description</h2>
+                <div>
+                    {{ form.gender.label }}
+                    {{ form.gender }}
+                </div>
+                <div>
+                    {{ form.age_approx.label }}
+                    {{ form.age_approx }}
+                </div>
+                <div>
+                    {{ form.national_id_number.label }}
+                    {{ form.national_id_number }}
+                </div>
+                <div>
+                    {{ form.height_cm.label }}
+                    {{ form.height_cm }}
+                </div>
+                <div>
+                    {{ form.weight_kg.label }}
+                    {{ form.weight_kg }}
+                </div>
+                <div>
+                    {{ form.build.label }}
+                    {{ form.build }}
+                </div>
+                <div>
+                    {{ form.hair_color.label }}
+                    {{ form.hair_color }}
+                </div>
+                <div>
+                    {{ form.eye_color.label }}
+                    {{ form.eye_color }}
+                </div>
+                <div>
+                    {{ form.skin_color.label }}
+                    {{ form.skin_color }}
+                </div>
+                <div>
+                    {{ form.distinguishing_marks.label }}
+                    {{ form.distinguishing_marks(rows=4) }}
+                </div>
+            </div>
+
+            <!-- Images & Biometrics, Discovery, Forensic Details -->
+            <div class="col-span-1 space-y-6">
+                <div>
+                    <h2 class="text-xl font-semibold mb-3 text-gray-800">Images & Biometrics</h2>
+                    <div>
+                        {{ form.body_image.label }}
+                        {{ form.body_image }}
+                        {% for error in form.body_image.errors %}<span class="text-red-500 text-xs">{{ error }}</span>{% endfor %}
+                    </div>
+                    <div>
+                        {{ form.fingerprint_image.label }}
+                        {{ form.fingerprint_image }}
+                        {% for error in form.fingerprint_image.errors %}<span class="text-red-500 text-xs">{{ error }}</span>{% endfor %}
+                    </div>
+                    <div>
+                        {{ form.dental_description.label }}
+                        {{ form.dental_description(rows=4) }}
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="text-xl font-semibold mb-3 text-gray-800">Discovery Details</h2>
+                    <div>
+                        {{ form.discovery_location.label }}
+                        {{ form.discovery_location }}
+                    </div>
+                    <div>
+                        {{ form.discovery_date.label }}
+                        {{ form.discovery_date }}
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="text-xl font-semibold mb-3 text-gray-800">Autopsy & Forensic Details</h2>
+                    <div>
+                        {{ form.cause_of_death.label }}
+                        {{ form.cause_of_death(rows=4) }}
+                    </div>
+                    <div>
+                        {{ form.forensic_notes.label }}
+                        {{ form.forensic_notes(rows=4) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-6 text-center">
+            {{ form.submit(class="btn-primary px-8 py-3 text-lg") }}
+        </div>
+    </form>
+</div>
+{% endblock %}

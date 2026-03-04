@@ -1,0 +1,38 @@
+from app import create_app
+from models import db
+from sqlalchemy import text
+
+app = create_app()
+
+def fix():
+    with app.app_context():
+        # List of columns that the error says are missing
+        columns = [
+            "payment_method VARCHAR(100)",
+            "payment_amount DECIMAL(10, 2)",
+            "payment_reference VARCHAR(100)",
+            "payment_status VARCHAR(50) DEFAULT 'Unpaid'",
+            "payment_submitted_at DATETIME",
+            "payment_verified_by VARCHAR(100)",
+            "payment_verified_at DATETIME",
+            "payment_waiver_reason TEXT",
+            "released_by VARCHAR(100)",
+            "released_at DATETIME"
+        ]
+        
+        print("--- Starting Manual Database Patch ---")
+        for col in columns:
+            col_name = col.split(' ')[0]
+            try:
+                # This executes the raw SQL command to add the column
+                db.session.execute(text(f"ALTER TABLE body_record ADD COLUMN {col};"))
+                db.session.commit()
+                print(f"✅ Successfully added: {col_name}")
+            except Exception as e:
+                # If the column already exists, it will just skip it
+                print(f"ℹ️ Skipping {col_name}: (Already exists or error: {str(e)[:50]}...)")
+        
+        print("--- Patching Complete ---")
+
+if __name__ == "__main__":
+    fix()

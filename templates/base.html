@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Identification System - {% block title %}{% endblock %}</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Link to your custom stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <style>
+        /* This inline style block should have been removed/commented out 
+           when you added style.css, as per previous instructions.
+           If it's still here, please remove it to avoid redundancy/conflicts. */
+    </style> 
+</head>
+<body class="min-h-screen flex flex-col">
+    <nav class="bg-blue-800 p-4 shadow-md">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center">
+            <a href="{{ url_for('dashboard') }}" class="text-white text-2xl font-bold mb-2 md:mb-0">Smart ID System</a>
+            <div class="flex flex-wrap items-center space-x-4">
+                {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('dashboard') }}" class="text-white hover:text-blue-200 transition duration-200">Dashboard</a>
+                    <a href="{{ url_for('register_body') }}" class="text-white hover:text-blue-200 transition duration-200">Register Body</a>
+                    <a href="{{ url_for('view_records') }}" class="text-white hover:text-blue-200 transition duration-200">View Records</a>
+                    <a href="{{ url_for('search_match') }}" class="text-white hover:text-blue-200 transition duration-200">Smart Match</a>
+                    {% if current_user_has_role('Admin') or current_user_has_role('Forensic_Officer') or current_user_has_role('Mortician') or current_user_has_role('Doctors') or current_user_has_role('Police') %}
+                        <a href="{{ url_for('reports') }}" class="text-white hover:text-blue-200 transition duration-200">Reports</a>
+                    {% endif %}
+                    {% if current_user_has_role('Admin') or current_user_has_role('Forensic_Officer') %}
+                        <a href="{{ url_for('export_records_csv') }}" class="text-white hover:text-blue-200 transition duration-200">Export CSV</a>
+                    {% endif %}
+                    {% if current_user_has_role('Admin') %}
+                        <a href="{{ url_for('user_management') }}" class="text-white hover:text-blue-200 transition duration-200">User Management</a>
+                    {% endif %}
+                    <span class="text-white text-opacity-80">Logged in as: {{ current_user.username }} ({{ current_user.role }})</span>
+                    <a href="{{ url_for('logout') }}" class="btn-secondary">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="btn-secondary">Login</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow container mx-auto p-4 md:p-8">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="mb-4">
+                    {% for category, message in messages %}
+                        <div class="flash-message flash-{{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-gray-800 text-white p-4 text-center mt-auto">
+        <p>&copy; <span id="current-year-placeholder"></span> Smart Identification System. All rights reserved.</p>
+    </footer>
+
+    <!-- For moment.js if you want to use it, but not critical for current implementation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+    <script>
+        // Simple JavaScript to update the year
+        document.getElementById('current-year-placeholder').innerText = new Date().getFullYear();
+    </script>
+</body>
+</html>
